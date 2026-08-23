@@ -8,14 +8,15 @@ phases:
   build:
     commands:
       - echo "Starting Lambda build..."
-      - cd lambda && zip -r ../lambda-deployment.zip .
+      - cd $CODEBUILD_SRC_DIR/lambda
+      - zip -r $CODEBUILD_SRC_DIR/lambda-deployment.zip .
       - echo "Lambda package created."
-      - ls -lh lambda-deployment.zip
+      - ls -lh $CODEBUILD_SRC_DIR/lambda-deployment.zip
 
   post_build:
     commands:
       - echo "Deploying package to Lambda..."
-      - aws lambda update-function-code --function-name smart-document-processor-khan --zip-file fileb://lambda-deployment.zip
+      - aws lambda update-function-code --function-name smart-document-processor-khan --zip-file fileb://$CODEBUILD_SRC_DIR/lambda-deployment.zip
       - echo "Lambda deployment completed."
 
 artifacts:
