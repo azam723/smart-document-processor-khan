@@ -8,9 +8,9 @@ phases:
   build:
     commands:
       - echo "Starting Lambda build..."
-      - cd lambda
-      - zip -r ../lambda-deployment.zip .
+      - cd lambda && zip -r ../lambda-deployment.zip .
       - echo "Lambda package created."
+      - ls -lh lambda-deployment.zip
 
   post_build:
     commands:
