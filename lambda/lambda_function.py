@@ -9,7 +9,7 @@ OUTPUT_BUCKET = "smart-document-processor-khan-output"
 
 def lambda_handler(event, context):
 
-    print("=== Smart Document Processor Started ===")
+    print("=== Smart Document Processor v2 Started ===")
 
     for record in event["Records"]:
 
