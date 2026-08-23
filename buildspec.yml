@@ -1,0 +1,16 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      python: 3.12
+
+  build:
+    commands:
+      - echo "Starting Lambda build..."
+      - cd lambda
+      - zip -r ../lambda-deployment.zip .
+
+artifacts:
+  files:
+    - lambda-deployment.zip
